@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13306a">
+<title>INTERAPT – Lernmodule zum Physikalischen Praktikum</title>
+<meta name="description" content="Interaktive und adaptive Lernmodule zum Physikalischen Praktikum der Universität Göttingen für Experimentalphysik I und Lehramt / Zwei-Fächer-Bachelor.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='43' fill='none' stroke='rgb(80,165,210)' stroke-width='12'/%3E%3Cellipse cx='50' cy='50' rx='29' ry='11' fill='none' stroke='white' stroke-width='7' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='29' ry='11' fill='none' stroke='white' stroke-width='7' transform='rotate(-45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='rgb(80,165,210)' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<!-- Landing page of design M (working name), from index_M_V2.html. CVC's is index.html; assets/design.js sends a
+     visitor to the landing page of the design they chose. -->
+<script src="assets/design.js"></script>
+<script>InteraptDesign.landing('index-m.html');</script>
+<style>
+  :root {
+    --blau: #13306a;
+    --text: #25282d;
+    --leise: #5d626a;
+    --linie: #dfe2e6;
+    --auswahl: #eef2f7;
+    --schrift: Arial, Helvetica, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 20px; }
+  body { margin: 0; color: var(--text); background: #fff; font: 1rem/1.6 var(--schrift); -webkit-font-smoothing: antialiased; }
+  a { color: var(--blau); text-underline-offset: .2em; }
+  button { font: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 3px solid #2773b7; outline-offset: 4px; }
+  .breite { width: min(100% - 80px, 1160px); margin-inline: auto; }
+  .sprunglink { position: absolute; top: -100px; left: 20px; z-index: 2; padding: 12px 20px; background: #fff; }
+  .sprunglink:focus { top: 12px; }
+
+  /* Hochschulkopf: eine Wort-Bild-Marke und eine schlichte Projektkennung. */
+  .kopf { border-top: 3px solid var(--blau); }
+  .kopf-innen { min-height: 103px; display: flex; justify-content: space-between; align-items: center; gap: 28px; padding-block: 24px; }
+  .logo { display: inline-flex; align-items: center; text-decoration: none; }
+  .logo img { width: 280px; height: auto; }
+  .logo-text { color: var(--blau); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+  .projekt { text-align: right; }
+  .projekt-name { display: block; color: var(--blau); font-size: 1.375rem; font-weight: 700; letter-spacing: .025em; line-height: 1.3; }
+  .projekt-sub { display: block; color: var(--leise); font-size: .875rem; margin-top: 4px; }
+  .kopf-ende { display: flex; align-items: center; gap: 20px; }
+  .design-controls { display: flex; align-items: center; gap: 8px; }
+  .design-select { width: 3.75rem; padding: 2px 4px; border: 1px solid #bfc5cd; border-radius: 2px; color: var(--blau); background: #fff; font-size: .875rem; cursor: pointer; }
+  /* M has no dark mode: the toggle is greyed out, never hidden, as on every page of the design */
+  .theme-toggle { display: flex; padding: 4px; border: 0; border-radius: 2px; color: var(--blau); background: transparent; }
+  .theme-toggle:disabled { opacity: .4; cursor: not-allowed; }
+  .theme-toggle svg { width: 22px; height: 22px; }
+  .icon-moon { display: none; }
+  .band { border-block: 1px solid var(--linie); }
+  .band-innen { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 24px; }
+  .anmeldung { color: var(--leise); font-size: .8125rem; }
+  .anmeldung strong { color: var(--text); font-weight: 600; }
+  .anmeldung a, .link-knopf { color: var(--blau); }
+  .link-knopf { padding: 0; border: 0; background: none; font-size: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .brotkrumen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 43px; padding-block: 10px; color: var(--leise); font-size: .8125rem; }
+  .brotkrumen a { color: var(--leise); text-decoration: none; }
+  .brotkrumen a:hover { text-decoration: underline; }
+  .trenner { color: #92969b; }
+
+  /* Kurze Einordnung, die Auswahl der Lernmodule steht im Vordergrund. */
+  main { padding-bottom: 60px; }
+  .einstieg { padding-block: 36px 33px; }
+  h1 { margin: 0 0 16px; color: var(--blau); font-size: clamp(1.6rem, 2.5vw, 2rem); font-weight: 600; line-height: 1.3; letter-spacing: -.015em; }
+  .einstieg p { max-width: 91ch; margin: 0; font-size: 1rem; line-height: 1.75; }
+  .portal { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 44px; }
+  .praktikum { padding-top: 3px; }
+  .praktikum h2 { margin: 0 0 13px 15px; color: var(--leise); font-size: .875rem; font-weight: 600; }
+  .filter { display: grid; gap: 4px; }
+  .filter button { display: block; width: 100%; padding: 13px 12px; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+  .filter button:hover { background: #f5f6f8; }
+  .filter button[aria-pressed="true"] { border-left-color: var(--blau); background: var(--auswahl); color: var(--blau); }
+  .filter-name { display: block; font-size: .9375rem; line-height: 1.4; }
+  .filter button[aria-pressed="true"] .filter-name { font-weight: 600; }
+  .filter-zusatz { display: block; margin-top: 4px; color: var(--leise); font-size: .8125rem; line-height: 1.4; }
+
+  /* Ein durchgehendes Verzeichnis. Die Fotos werden vollständig gezeigt. */
+  .listenkopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; padding-bottom: 17px; border-bottom: 1px solid #bfc5cd; }
+  .listenkopf h2 { margin: 0; color: var(--text); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+  .bestand { flex: 0 0 auto; margin: 0; color: var(--leise); font-size: .875rem; }
+  .karte { display: grid; grid-template-columns: 120px minmax(0, 1fr) 168px; align-items: center; gap: 22px; padding-block: 22px; border-bottom: 1px solid var(--linie); }
+  .bild { display: flex; align-items: center; justify-content: center; width: 120px; height: 98px; border: 1px solid #e6e8eb; background: #fff; }
+  .bild img { width: 100%; height: 100%; object-fit: contain; }
+  .bild-folgt { color: var(--leise); font-size: .8125rem; }
+  .inhalt { min-width: 0; }
+  .nr { margin: 0 0 3px; color: var(--leise); font-size: .8125rem; line-height: 1.4; }
+  .karte h3 { margin: 0 0 7px; color: var(--blau); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+  .thema { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.6; }
+  .modul-link { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border: 1px solid var(--blau); border-radius: 2px; padding: 10px 16px; color: #fff; background: var(--blau); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; white-space: nowrap; }
+  .modul-link:hover { color: #fff; background: #0d2450; border-color: #0d2450; }
+  .modul-status { justify-self: end; color: var(--leise); font-size: .8125rem; }
+
+  /* Links und Bildnachweis aus der bisherigen Fassung. */
+  footer { background: var(--blau); color: #fff; }
+  .fuss-innen { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 28px 64px; padding-block: 34px 28px; }
+  .name { display: block; margin-bottom: 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: .02em; }
+  .unter { color: #d8e1ef; font-size: .875rem; }
+  footer nav { display: grid; grid-template-columns: auto auto; align-content: start; gap: 10px 28px; padding-top: 5px; font-size: .875rem; }
+  footer a { color: #fff; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .nachweis { padding-block: 18px 24px; border-top: 1px solid #405786; color: #d8e1ef; font-size: .75rem; line-height: 1.7; }
+  .nachweis a { color: #d8e1ef; text-decoration: underline; }
+  noscript p { padding: 20px; background: #f5f6f8; }
+
+  @media (max-width: 1040px) {
+    .breite { width: calc(100% - 56px); }
+    .portal { grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
+    .karte { grid-template-columns: 100px minmax(0, 1fr); gap: 10px 20px; }
+    .bild { grid-row: 1 / 3; align-self: start; width: 100px; height: 90px; }
+    .modul-link, .modul-status { grid-column: 2; justify-self: start; }
+  }
+  @media (max-width: 760px) {
+    .breite { width: calc(100% - 40px); }
+    .logo img { width: 250px; }
+    .einstieg { padding-block: 29px 28px; }
+    .portal { grid-template-columns: 1fr; gap: 26px; }
+    .praktikum { padding-top: 0; }
+    .praktikum h2 { margin-left: 0; margin-bottom: 10px; }
+    .filter { grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #c7cdd5; }
+    .filter button { padding: 12px 14px; border-left: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+    .filter button[aria-pressed="true"] { border-bottom-color: var(--blau); }
+    .filter-zusatz { font-size: .8125rem; }
+    .karte { grid-template-columns: 116px minmax(0, 1fr) 168px; gap: 20px; }
+    .bild { grid-row: auto; width: 116px; height: 96px; align-self: center; }
+    .modul-link, .modul-status { grid-column: auto; justify-self: end; }
+  }
+  @media (max-width: 600px) {
+    .kopf-innen { min-height: 85px; padding-block: 21px; gap: 18px; }
+    .logo img { width: 207px; }
+    .projekt-name { font-size: 1rem; }
+    .projekt { display: none; }
+    .einstieg p { line-height: 1.65; }
+    .filter-name { font-size: .875rem; }
+    .filter button { padding-inline: 10px; }
+    .listenkopf { align-items: start; gap: 12px; padding-bottom: 13px; }
+    .listenkopf h2 { font-size: 1.125rem; }
+    .bestand { font-size: .8125rem; padding-top: 3px; }
+    .karte { grid-template-columns: 88px minmax(0, 1fr); gap: 9px 17px; padding-block: 20px; }
+    .bild { grid-row: 1 / 3; align-self: start; width: 88px; height: 82px; }
+    .karte h3 { font-size: 1rem; }
+    .thema { font-size: 1rem; line-height: 1.55; }
+    .modul-link, .modul-status { grid-column: 2; justify-self: start; }
+    main { padding-bottom: 36px; }
+    .fuss-innen { padding-block: 28px 24px; gap: 22px; }
+    footer nav { gap: 10px 24px; }
+  }
+  @media (max-width: 360px) {
+    .breite { width: calc(100% - 32px); }
+    .logo img { width: 170px; }
+    .projekt-name { font-size: .875rem; }
+    .filter button { padding-inline: 7px; }
+    .filter-name { font-size: .8125rem; }
+    .filter-zusatz { font-size: .75rem; }
+    .karte { grid-template-columns: 72px minmax(0, 1fr); gap: 9px 14px; }
+    .bild { width: 72px; height: 74px; }
+    .bestand { font-size: .75rem; }
+  }
+</style>
+</head>
+<body>
+<a class="sprunglink" href="#module">Direkt zu den Lernmodulen</a>
+<header class="kopf">
+  <div class="breite kopf-innen">
+    <a class="logo" href="https://www.uni-goettingen.de" id="logo-link">
+      <img id="logo" src="assets/m/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
+    </a>
+    <div class="kopf-ende">
+      <div class="projekt">
+        <span class="projekt-name">INTERAPT</span>
+        <span class="projekt-sub">AG Physik und ihre Didaktik</span>
+      </div>
+      <div class="design-controls">
+        <select class="design-select" data-design-select aria-label="Design"></select>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln" disabled>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="band">
+  <div class="breite band-innen">
+    <nav class="brotkrumen" aria-label="Brotkrumen">
+      <a href="http://www.praktikum.physik.uni-goettingen.de/">Physikalisches Praktikum</a>
+      <span class="trenner" aria-hidden="true">/</span>
+      <span aria-current="page">INTERAPT</span>
+    </nav>
+    <div class="anmeldung" id="anmeldung" aria-live="polite"></div>
+  </div>
+</div>
+
+<main class="breite">
+  <section class="einstieg" aria-labelledby="seitentitel">
+    <h1 id="seitentitel">Lernmodule zum Physikalischen Praktikum</h1>
+    <!-- Sachlicher Bezug: offizielle Projektbeschreibung, https://www.uni-goettingen.de/de/699428.html -->
+    <p>INTERAPT entwickelt interaktive und adaptive Lernmodule für das Physikalische Praktikum. Mit Aufgaben und Simulationen erarbeiten Sie die Grundlagen der Versuche und können dabei je nach Vorkenntnissen und Interesse unterschiedliche Lernwege nutzen.</p>
+  </section>
+
+  <div class="portal">
+    <aside class="praktikum" aria-labelledby="praktikum-titel">
+      <h2 id="praktikum-titel">Praktikum</h2>
+      <nav class="filter" id="filter" aria-label="Praktikum auswählen"></nav>
+    </aside>
+    <section id="module" aria-labelledby="kurs-titel" tabindex="-1">
+      <div class="listenkopf">
+        <h2 id="kurs-titel"></h2>
+        <p class="bestand" id="bestand" role="status" aria-atomic="true"></p>
+      </div>
+      <div id="raster"></div>
+      <noscript><p>Bitte aktivieren Sie JavaScript für die Praktikumsauswahl. Die verfügbaren Lernmodule können Sie auch direkt öffnen: <a href="login/?next=pohl">Pohlscher Resonator</a> und <a href="login/?next=precession">Kreiselpräzession</a>.</p></noscript>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="breite fuss-innen">
+    <div>
+      <span class="name">INTERAPT</span>
+      <span class="unter">Ein Projekt der AG Physik und ihre Didaktik<br>Georg-August-Universität Göttingen</span>
+    </div>
+    <nav aria-label="Weitere Links" id="fuss-links"></nav>
+  </div>
+  <div class="breite nachweis">
+    Fotos der Versuchsaufbauten: J. Große-Knetter, P. Schaaf, <em>Das Physikalische Praktikum, Band I</em>, Universitätsverlag Göttingen,
+    lizenziert unter <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.de">CC BY-SA 4.0</a>; für diese Seite zugeschnitten und verkleinert.
+  </div>
+</footer>
+<script>
+
+/* =====================================================================
+   HIER PFLEGEN
+   modul: Name des Lernmoduls wie in login/index.html und api/config.php
+          (z. B. "pohl"). Leer lassen ("") = „In Vorbereitung“.
+   knopf: Optionaler Linktext. Standard: „Zum Lernmodul“.
+   kurse: Zuordnung zu „exphy1“ und/oder „lehramt“.
+   foto: Pfad zum Foto; leer ("") = „Bild folgt“.
+   ===================================================================== */
+const PRAKTIKA = [
+  { id: "exphy1", name: "Experimentalphysik I", zusatz: "B.Sc. Physik" },
+  { id: "lehramt", name: "Lehramt / 2FB", zusatz: "Zwei-Fächer-Bachelor" }
+];
+const STANDARD_PRAKTIKUM = "exphy1";
+
+const VERSUCHE = [
+  { nr: 1, titel: "Gravitationswaage",
+    thema: "Die Gravitationskonstante mit der Torsionsdrehwaage nach Cavendish bestimmen.",
+    kurse: ["exphy1"], foto: "assets/m/versuch-1.jpg", modul: "" },
+
+  { nr: 2, titel: "Trägheitsmoment",
+    thema: "Trägheitsmomente verschiedener Körper über Drehschwingungen messen und den Satz von Steiner prüfen.",
+    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-2.jpg", modul: "" },
+
+  { nr: 3, titel: "Pohlscher Resonator",
+    thema: "Freie, gedämpfte und erzwungene Schwingungen eines Drehpendels bis hin zur Resonanz.",
+    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-3.jpg", modul: "pohl" },
+
+  { nr: 4, titel: "Kreiselpräzession",
+    thema: "Drehimpuls, Drehmoment und die Präzession eines schnell rotierenden Kreisels.",
+    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-4.jpg", modul: "precession" },
+
+  { nr: 5, titel: "Spezifische Wärme der Luft und Gasthermometer",
+    thema: "Die Wärmekapazität von Luft bestimmen und Temperaturen mit einem Gasthermometer messen.",
+    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-5.jpg", modul: "" },
+
+  { nr: 6, titel: "Adiabatenexponent",
+    thema: "Das Verhältnis der Wärmekapazitäten c<sub>p</sub>/c<sub>V</sub> über adiabatische Schwingungen bestimmen.",
+    kurse: ["exphy1"], foto: "assets/m/versuch-6.jpg", modul: "" },
+
+  { nr: 7, titel: "Dampfdruck von Wasser",
+    thema: "Die Dampfdruckkurve von Wasser aufnehmen und die Verdampfungsenthalpie bestimmen.",
+    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-7.jpg", modul: "" },
+
+  { nr: 8, titel: "Diffusion",
+    thema: "Diffusionsvorgänge beobachten und den Diffusionskoeffizienten bestimmen.",
+    kurse: ["exphy1"], foto: "assets/m/versuch-8.jpg", modul: "" }
+];
+
+const FUSS_LINKS = [
+  { text: "Physikalisches Praktikum", url: "http://www.praktikum.physik.uni-goettingen.de/" },
+  { text: "Universität Göttingen",    url: "https://www.uni-goettingen.de" },
+  { text: "Impressum",                url: "https://www.uni-goettingen.de/de/73059.html" },
+  { text: "Datenschutz",              modul: "" }
+];
+
+/* ---------- Darstellung ---------- */
+const filterEl = document.getElementById("filter");
+const rasterEl = document.getElementById("raster");
+const kursTitelEl = document.getElementById("kurs-titel");
+const bestandEl = document.getElementById("bestand");
+
+function baueFilter() {
+  PRAKTIKA.forEach(p => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.praktikum = p.id;
+    button.setAttribute("aria-pressed", "false");
+    button.setAttribute("aria-controls", "module");
+    const name = document.createElement("span");
+    name.className = "filter-name";
+    name.textContent = p.name;
+    const zusatz = document.createElement("span");
+    zusatz.className = "filter-zusatz";
+    zusatz.textContent = p.zusatz;
+    button.append(name, zusatz);
+    button.addEventListener("click", () => {
+      zeige(p.id);
+      // Die Auswahl funktioniert auch, wenn die Vorschau keine Adressänderung erlaubt.
+      try { history.replaceState(null, "", "#" + p.id); } catch (e) {}
+    });
+    filterEl.append(button);
+  });
+}
+
+/* Logged in: the cards lead straight to the module; otherwise through the login page, which also offers the
+   guest way (as on index.html). Set by the login check below, which then updates the cards' links. */
+let angemeldet = false;
+
+function modulAdresse(modul) {
+  return angemeldet ? modul + "/" : "login/?next=" + encodeURIComponent(modul);
+}
+
+function baueKarte(v) {
+  const online = typeof v.modul === "string" && v.modul.trim() !== "";
+  const karte = document.createElement("article");
+  karte.className = "karte" + (online ? " online" : " inaktiv");
+  const bild = document.createElement("div");
+  bild.className = "bild";
+  const bildFolgt = () => {
+    const text = document.createElement("span");
+    text.className = "bild-folgt";
+    text.textContent = "Bild folgt";
+    bild.replaceChildren(text);
+  };
+  const src = v.foto || "";
+  if (src) {
+    const img = document.createElement("img");
+    img.alt = "Versuchsaufbau: " + v.titel;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", bildFolgt);
+    img.src = src;
+    bild.append(img);
+  } else {
+    bildFolgt();
+  }
+
+  const inhalt = document.createElement("div");
+  inhalt.className = "inhalt";
+  const nr = document.createElement("p");
+  nr.className = "nr";
+  nr.textContent = "Versuch " + v.nr;
+  const titel = document.createElement("h3");
+  titel.textContent = v.titel;
+  const thema = document.createElement("p");
+  thema.className = "thema";
+  // Hier kann im gepflegten Thema-Text z. B. <sub> für Formeln stehen.
+  thema.innerHTML = v.thema;
+  inhalt.append(nr, titel, thema);
+
+  const zugang = document.createElement(online ? "a" : "span");
+  zugang.className = online ? "modul-link" : "modul-status";
+  zugang.textContent = online ? (v.knopf || "Zum Lernmodul") : "In Vorbereitung";
+  if (online) {
+    zugang.dataset.modul = v.modul;
+    zugang.href = modulAdresse(v.modul);
+    zugang.setAttribute("aria-label", zugang.textContent + ": " + v.titel);
+  }
+  karte.append(bild, inhalt, zugang);
+  return karte;
+}
+
+function zeige(id) {
+  const praktikum = PRAKTIKA.find(p => p.id === id) || PRAKTIKA.find(p => p.id === STANDARD_PRAKTIKUM) || PRAKTIKA[0];
+  const versuche = VERSUCHE.filter(v => v.kurse.includes(praktikum.id)).sort((a, b) => a.nr - b.nr);
+  filterEl.querySelectorAll("button").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.praktikum === praktikum.id));
+  });
+  kursTitelEl.textContent = praktikum.name;
+  bestandEl.textContent = versuche.length + (versuche.length === 1 ? " Versuch" : " Versuche");
+  rasterEl.replaceChildren(...versuche.map(baueKarte));
+}
+
+FUSS_LINKS.filter(link => link.url).forEach(link => {
+  const a = document.createElement("a");
+  a.href = link.url;
+  a.textContent = link.text;
+  document.getElementById("fuss-links").append(a);
+});
+
+// Logo missing: the university's name as text.
+(function () {
+  const img = document.getElementById("logo");
+  function alsText() {
+    const text = document.createElement("span");
+    text.className = "logo-text";
+    text.innerHTML = "Georg-August-Universität<br>Göttingen";
+    img.replaceWith(text);
+  }
+  if (img.complete && img.naturalWidth === 0) alsText();
+  else img.addEventListener("error", alsText);
+})();
+
+// Login state in the band, as on index.html: logged in → name and Abmelden; otherwise (also when the server
+// can't be reached) „Nicht angemeldet · Anmelden“.
+(function () {
+  const el = document.getElementById("anmeldung");
+  function gast() {
+    el.innerHTML = 'Nicht angemeldet · <a href="login/">Anmelden</a>';
+  }
+  function nutzer(user) {
+    el.textContent = "Angemeldet als ";
+    const name = document.createElement("strong");
+    name.textContent = user.username;
+    const abmelden = document.createElement("button");
+    abmelden.type = "button";
+    abmelden.className = "link-knopf";
+    abmelden.textContent = "Abmelden";
+    abmelden.addEventListener("click", () => {
+      fetch("api/auth/logout", { method: "POST" }).finally(() => location.reload());
+    });
+    el.append(name, " · ", abmelden);
+    angemeldet = true;
+    document.querySelectorAll("a.modul-link[data-modul]").forEach(a => { a.href = modulAdresse(a.dataset.modul); });
+  }
+  fetch("api/auth/me", { cache: "no-store" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(user => (user ? nutzer(user) : gast()))
+    .catch(gast);
+})();
+
+/* Direktlinks, z. B. index.html#lehramt */
+function ausHash() {
+  let id = STANDARD_PRAKTIKUM;
+  try { id = decodeURIComponent(location.hash.slice(1)) || STANDARD_PRAKTIKUM; } catch (e) {}
+  // Der Tastatur-Sprunglink soll die aktuelle Praktikumsauswahl erhalten.
+  if (id === "module" && rasterEl.children.length) return;
+  zeige(id);
+}
+baueFilter();
+window.addEventListener("hashchange", ausHash);
+ausHash();
+</script>
+</body>
+</html>

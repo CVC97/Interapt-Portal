@@ -11,18 +11,35 @@
          for a new account the read-back and the consent. The server sets a login cookie for the whole site
          (api/auth/*). Guests go on without an account; nothing of theirs is stored. -->
 
-    <script>
-        try {
-            if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        } catch (e) { /* storage blocked: light */ }
-    </script>
+    <!-- design and theme before the first paint -->
+    <script src="../assets/design.js"></script>
 
     <link rel="stylesheet" href="../assets/portal.css">
+    <link rel="stylesheet" href="../assets/design-m.css">
+    <link rel="stylesheet" href="../assets/design-classic.css">
 
     <style>
         /* one narrow column: a form, not a page to read */
         .card.login {
             max-width: 44rem;
+        }
+
+        /* M: the column starts at the logo's edge, the form keeps its width */
+        [data-design="m"] .card.login {
+            max-width: none;
+        }
+
+        [data-design="m"] .card.login > * {
+            max-width: 44rem;
+        }
+
+        [data-design="m"] .step {
+            border-radius: 0;
+        }
+
+        [data-design="m"] .consent {
+            border-radius: 0;
+            accent-color: #13306a;
         }
 
         .intro {
@@ -166,28 +183,50 @@
 <body>
     <header>
         <div class="header-content">
-            <div class="header-title">Interaktive Lernmodule</div>
-            <div class="header-subtitle">Praktikum zu Experimentalphysik I</div>
-            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln">
-                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="5"/>
-                    <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                    <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                </svg>
-                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-            </button>
+            <a class="header-logo for-m" href="https://www.uni-goettingen.de">
+                <img src="../assets/m/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
+            </a>
+            <div class="header-title not-m">Interaktive Lernmodule</div>
+            <div class="header-subtitle not-m">Praktikum zu Experimentalphysik I</div>
+            <div class="header-end">
+                <div class="header-project for-m">
+                    <span class="projekt-name">INTERAPT</span>
+                    <span class="projekt-sub">AG Physik und ihre Didaktik</span>
+                </div>
+                <div class="design-controls">
+                    <select class="design-select" data-design-select aria-label="Design"></select>
+                    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln">
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="5"/>
+                            <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                            <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <div class="header-lines">
+    <div class="header-lines not-m">
         <div class="line line-1"></div>
         <div class="line line-i"></div>
         <div class="line line-2"></div>
     </div>
+
+    <nav class="band for-m" aria-label="Brotkrumen">
+        <div class="brotkrumen">
+            <a href="http://www.praktikum.physik.uni-goettingen.de/">Physikalisches Praktikum</a>
+            <span class="trenner" aria-hidden="true">/</span>
+            <a href="../">INTERAPT</a>
+            <span class="trenner" aria-hidden="true">/</span>
+            <span aria-current="page">Anmeldung</span>
+        </div>
+    </nav>
 
     <main>
         <div class="card login">
@@ -532,12 +571,6 @@
             })
             .catch(() => show('step-account'));
 
-        document.getElementById('theme-toggle').addEventListener('click', function () {
-            const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
-            if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-            else document.documentElement.removeAttribute('data-theme');
-            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) { /* not remembered */ }
-        });
     </script>
 </body>
 </html>

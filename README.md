@@ -8,12 +8,17 @@ Why it is built this way: `design_notes.md`.
 ## Structure
 
 ```
-index.html                  landing page: the modules, the login state
+index.html                  landing page, design CVC: the modules, the login state
+index-m.html                landing page, design M: all Versuche by Praktikum, the login state
 login/
     index.html              login page: course key, username, personal code, consent (/login/?next=pohl)
     codename.js             the personal code's scheme (PLACEHOLDER until the surveys' scheme is fixed)
 assets/
     portal.css              colours, header, footer, buttons and fields of both pages
+    design.js               design (CVC, M, Classic) and light/dark: set before the first paint, the select and the toggle
+    design-m.css            design M for the login page (index-m.html has its own styles)
+    design-classic.css      design Classic for the landing and login pages (browser defaults)
+    m/                      the university logo and the Versuche's photos (design M)
 api/
     config.php              DB credentials, course keys, cookie secret, module list (gitignored, server only)
     config.example.php      template for config.php

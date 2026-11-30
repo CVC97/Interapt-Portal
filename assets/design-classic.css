@@ -1,0 +1,252 @@
+/* Design "Classic": the page as someone's first web page in 1996, as in the modules (styles_design_classic.css
+   there). Browser defaults wherever possible: Times on white, black text, blue underlined links (purple once
+   visited), the browser's own buttons and fields, text across the full width, grooved rules instead of boxes.
+   Light only. Classic has no landing page of its own: CVC's index.html, restyled.
+
+   Always linked after portal.css; everything here is under [data-design="classic"], so CVC and M are untouched. */
+
+[data-design="classic"] {
+    --classic-link: #0000ee;
+    --classic-visited: #551a8b;
+    --classic-grey: #808080;
+
+    --uni-blau-1: #000000;
+    --uni-blau-2: #000000;
+    --uni-blau-3: #000000;
+    --uni-blau-4: #000000;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-main: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --text-muted: #000000;
+    --border-color: var(--classic-grey);
+    --border-soft: var(--classic-grey);
+    --shadow-color: transparent;
+    --surface-option: #ffffff;
+    --surface-option-hover: #ffffff;
+    --card-accent: var(--classic-grey);
+
+    font-size: 100%;
+}
+
+[data-design="classic"] body {
+    font-family: 'Times New Roman', Times, serif;
+    line-height: normal;
+    text-align: left;
+    hyphens: manual;
+}
+
+[data-design="classic"] :focus-visible {
+    outline: 1px dotted #000000;
+    outline-offset: 1px;
+}
+
+/* ── Header: plain text, a grooved rule below, the browser's select ─────────────────── */
+[data-design="classic"] header {
+    padding: 8px;
+    color: #000000;
+    background: #ffffff;
+    border-bottom: 2px groove var(--classic-grey);
+}
+
+[data-design="classic"] .header-title {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+[data-design="classic"] .header-subtitle {
+    font-size: 1em;
+    font-style: italic;
+    opacity: 1;
+}
+
+[data-design="classic"] .header-lines {
+    display: none;
+}
+
+[data-design="classic"] .design-select {
+    all: revert;
+}
+
+[data-design="classic"] .theme-toggle {
+    color: #000000;
+}
+
+[data-design="classic"] .theme-toggle:not(:disabled):hover {
+    transform: none;
+}
+
+/* ── The page: full width, the browser's sizes ──────────────────────────────────────── */
+[data-design="classic"] .card,
+[data-design="classic"] .card.login {
+    max-width: none;
+    margin: 0;
+    padding: 8px 8px 2em;
+}
+
+[data-design="classic"] h1,
+[data-design="classic"] h2,
+[data-design="classic"] h3 {
+    font-weight: bold;
+    line-height: normal;
+}
+
+[data-design="classic"] h1 { font-size: 2em; padding-bottom: 0; }
+[data-design="classic"] h2 { font-size: 1.5em; margin: 1em 0 0.5em; }
+[data-design="classic"] h3 { font-size: 1.17em; }
+
+/* links: :where() keeps a class's own rule above this one */
+:where([data-design="classic"]) a,
+:where([data-design="classic"]) a:hover,
+[data-design="classic"] .link-button,
+[data-design="classic"] .footer-link {
+    color: var(--classic-link);
+    font-weight: normal;
+    text-decoration: underline;
+    border-bottom: none;
+    transition: none;
+}
+
+:where([data-design="classic"]) a:visited {
+    color: var(--classic-visited);
+}
+
+/* ── Buttons and fields: the browser's own ──────────────────────────────────────────── */
+:root[data-design="classic"] :is(.btn, .btn-quiet):is(*, :hover, :active, :disabled, :focus-visible),
+:root[data-design="classic"] .field :is(input[type="text"], input[type="password"], select):is(*, :focus) {
+    all: revert;
+}
+
+[data-design="classic"] .field label,
+[data-design="classic"] .field .label {
+    font-weight: bold;
+}
+
+[data-design="classic"] .message {
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+[data-design="classic"] .message.error {
+    color: #ff0000;
+}
+
+/* ── Footer: a grooved rule above small plain text ─────────────────────────────────── */
+[data-design="classic"] footer {
+    padding: 8px;
+    background: #ffffff;
+    border-top: 2px groove var(--classic-grey);
+}
+
+[data-design="classic"] .footer-content {
+    font-size: 0.83em;
+    font-weight: normal;
+}
+
+/* ── Landing page (index.html): the cards as plain links, the spoiler a native <details> ── */
+[data-design="classic"] .modules {
+    gap: 1em;
+}
+
+[data-design="classic"] .modules a.module-card,
+[data-design="classic"] .modules a.module-card:hover,
+[data-design="classic"] .modules a.module-card:focus-visible {
+    color: var(--classic-link);
+    background: none;
+    border: none;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+[data-design="classic"] .module-card-head {
+    padding: 0;
+}
+
+[data-design="classic"] .module-card-head svg {
+    width: 32px;
+    height: 32px;
+}
+
+[data-design="classic"] .module-card-head,
+[data-design="classic"] .module-card-title,
+[data-design="classic"] .module-card-label {
+    color: var(--classic-link);
+}
+
+[data-design="classic"] .module-card-body {
+    padding: 0.25em 0 0;
+}
+
+[data-design="classic"] .module-card-text {
+    line-height: normal;
+}
+
+[data-design="classic"] .spoiler {
+    border: none;
+}
+
+[data-design="classic"] .spoiler-summary {
+    display: list-item;
+    list-style: revert;
+    padding: 0;
+}
+
+[data-design="classic"] .spoiler-summary::-webkit-details-marker {
+    display: revert;
+}
+
+[data-design="classic"] .spoiler-summary::after {
+    content: none;
+}
+
+[data-design="classic"] .spoiler[open] > .spoiler-summary {
+    border-bottom: none;
+}
+
+[data-design="classic"] .spoiler-content {
+    padding: 0.5em 0 0 1.25em;
+    line-height: normal;
+}
+
+/* ── Login page: the steps as plain sections under a grooved rule ────────────────────── */
+[data-design="classic"] .step {
+    padding: 0.5em 0 0;
+    border: none;
+    border-top: 2px groove var(--classic-grey);
+    border-radius: 0;
+}
+
+[data-design="classic"] .step p,
+[data-design="classic"] .guest {
+    line-height: normal;
+}
+
+[data-design="classic"] .consent {
+    padding: 0;
+    background: none;
+    border-radius: 0;
+    accent-color: auto;
+}
+
+[data-design="classic"] .actions {
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+[data-design="classic"] .actions .btn,
+[data-design="classic"] .actions .btn:last-child {
+    flex: none;
+    margin-left: 0;
+}
+
+[data-design="classic"] .guest {
+    border-top: 2px groove var(--classic-grey);
+}
+
+[data-design="classic"] .guest .btn {
+    margin-top: 0.5em;
+}

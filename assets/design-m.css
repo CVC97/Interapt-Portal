@@ -1,0 +1,338 @@
+/* Design M (working name), from the redesigned landing page (index-m.html, first drawn in index_M_V2.html):
+   the university's look. White page, a 3 px navy rule above a white header with the university logo, a breadcrumb
+   band, Arial at 16 px, left-aligned text, hairlines instead of boxes, 2 px corners, filled navy for the way on,
+   a navy footer. Light only: design.js never sets data-theme="dark" with it.
+
+   Always linked after portal.css; everything here is under [data-design="m"], so CVC is untouched. */
+
+[data-design="m"] {
+    --m-blau: #13306a;
+    --m-blau-hover: #0d2450;
+    --m-text: #25282d;
+    --m-leise: #5d626a;
+    --m-linie: #dfe2e6;
+    --m-auswahl: #eef2f7;
+    --m-fokus: #2773b7;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #ffffff;
+    --bg-main: #ffffff;
+    --card-bg: #ffffff;
+    --text-primary: var(--m-text);
+    --text-secondary: var(--m-text);
+    --text-muted: var(--m-leise);
+    --border-color: var(--m-linie);
+    --border-soft: var(--m-linie);
+    --shadow-color: transparent;
+    --surface-option: var(--m-auswahl);
+    --surface-option-hover: #f5f6f8;
+    --button-color: #ffffff;
+    --button-color-hover: var(--m-auswahl);
+    --button-border-color: var(--m-blau);
+    --button-text-color: var(--m-blau);
+    --card-accent: var(--m-blau);
+    --quiet-fill-hover: #f5f6f8;
+
+    font-size: 100%;
+}
+
+[data-design="m"] .for-m { display: revert; }
+[data-design="m"] .not-m { display: none; }
+
+[data-design="m"] body {
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+}
+
+[data-design="m"] :focus-visible {
+    outline: 3px solid var(--m-fokus);
+    outline-offset: 4px;
+}
+
+/* ── Header: logo left, the project right, a breadcrumb band below ─────────────────────── */
+[data-design="m"] header {
+    padding: 0;
+    color: var(--m-blau);
+    background: #ffffff;
+    border-top: 3px solid var(--m-blau);
+}
+
+[data-design="m"] .header-content,
+[data-design="m"] .brotkrumen,
+[data-design="m"] .footer-content {
+    width: min(100% - 80px, 1160px);
+    margin-inline: auto;
+}
+
+[data-design="m"] .header-content {
+    min-height: 103px;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 24px 0;
+}
+
+[data-design="m"] .header-logo {
+    display: inline-flex;
+    align-items: center;
+    border-bottom: none;
+}
+
+[data-design="m"] .header-logo img {
+    display: block;
+    width: 280px;
+    height: auto;
+}
+
+[data-design="m"] .header-end {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+[data-design="m"] .header-project {
+    text-align: right;
+}
+
+[data-design="m"] .projekt-name {
+    display: block;
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: 0.025em;
+    line-height: 1.3;
+}
+
+[data-design="m"] .projekt-sub {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.875rem;
+    color: var(--m-leise);
+}
+
+/* the controls sit in the row instead of floating over it */
+[data-design="m"] .design-controls {
+    position: static;
+    transform: none;
+}
+
+[data-design="m"] .design-select {
+    color: var(--m-blau);
+    background: #ffffff;
+    border-color: #bfc5cd;
+    border-radius: 2px;
+}
+
+[data-design="m"] .theme-toggle {
+    color: var(--m-blau);
+    border-radius: 2px;
+}
+
+[data-design="m"] .band {
+    border-block: 1px solid var(--m-linie);
+}
+
+[data-design="m"] .brotkrumen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding-block: 10px;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--m-leise);
+}
+
+[data-design="m"] .brotkrumen a {
+    color: var(--m-leise);
+    font-weight: 400;
+    border-bottom: none;
+}
+
+[data-design="m"] .brotkrumen a:hover {
+    text-decoration: underline;
+}
+
+[data-design="m"] .trenner {
+    color: #92969b;
+}
+
+/* ── Main column: left edge on the logo's, not centred ─────────────────────────────────── */
+[data-design="m"] .card {
+    width: min(100% - 80px, 1160px);
+    max-width: none;
+    padding: 36px 0 60px;
+}
+
+[data-design="m"] h1 {
+    padding-bottom: 0;
+    margin-bottom: 16px;
+    font-size: clamp(1.6rem, 2.5vw, 2rem);
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--m-blau);
+}
+
+[data-design="m"] h2 {
+    color: var(--m-text);
+}
+
+/* :where() keeps this at a plain a's weight: a link drawn as a button keeps its own colours */
+:where([data-design="m"]) a {
+    color: var(--m-blau);
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-bottom: none;
+}
+
+[data-design="m"] .link-button {
+    color: var(--m-blau);
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    border-bottom: none;
+}
+
+/* ── Buttons: 2 px corners, no shadows; the way on (last in a row) filled navy ────────── */
+[data-design="m"] .btn,
+[data-design="m"] a.btn {
+    border-style: solid;    /* also at the bottom of a link-button: M's links have no bottom edge */
+    border-width: 1px;
+    border-radius: 2px;
+    box-shadow: none;
+    text-decoration: none;
+}
+
+[data-design="m"] .btn:not(:disabled):active {
+    transform: none;
+}
+
+[data-design="m"] .actions .btn:last-child:not(:disabled),
+[data-design="m"] .btn-primary:not(:disabled) {
+    color: #ffffff;
+    background: var(--m-blau);
+    border-color: var(--m-blau);
+}
+
+[data-design="m"] .actions .btn:last-child:not(:disabled):hover,
+[data-design="m"] .btn-primary:not(:disabled):hover {
+    color: #ffffff;
+    background: var(--m-blau-hover);
+    border-color: var(--m-blau-hover);
+}
+
+[data-design="m"] .btn:disabled {
+    color: var(--m-leise);
+    background: #f5f6f8;
+    border-color: var(--m-linie);
+    opacity: 1;
+}
+
+[data-design="m"] .btn-quiet,
+[data-design="m"] a.btn-quiet {
+    color: var(--m-leise);
+    border-color: #bfc5cd;
+}
+
+/* ── Fields and messages ───────────────────────────────────────────────────────────────── */
+[data-design="m"] .field input[type="text"],
+[data-design="m"] .field input[type="password"],
+[data-design="m"] .field select {
+    border: 1px solid #bfc5cd;
+    border-radius: 2px;
+}
+
+[data-design="m"] .field input:focus,
+[data-design="m"] .field select:focus {
+    border-color: var(--m-blau);
+    box-shadow: 0 0 0 1px var(--m-blau);
+}
+
+[data-design="m"] .message {
+    border-radius: 0;
+    border-left-width: 3px;
+    border-left-color: var(--m-blau);
+}
+
+/* ── Footer: navy, white text ──────────────────────────────────────────────────────────── */
+[data-design="m"] footer {
+    padding: 0;
+    color: #ffffff;
+    background: var(--m-blau);
+    border-top: none;
+}
+
+[data-design="m"] .footer-content {
+    padding-block: 28px 24px;
+    font-weight: 400;
+}
+
+[data-design="m"] .footer-link {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+[data-design="m"] .footer-link:hover,
+[data-design="m"] .footer-link:focus-visible {
+    text-decoration: underline;
+}
+
+@media (max-width: 1040px) {
+    [data-design="m"] .header-content,
+    [data-design="m"] .brotkrumen,
+    [data-design="m"] .footer-content,
+    [data-design="m"] .card {
+        width: calc(100% - 56px);
+    }
+}
+
+@media (max-width: 760px) {
+    [data-design="m"] .header-content,
+    [data-design="m"] .brotkrumen,
+    [data-design="m"] .footer-content,
+    [data-design="m"] .card {
+        width: calc(100% - 40px);
+    }
+
+    [data-design="m"] .header-logo img {
+        width: 250px;
+    }
+}
+
+@media (max-width: 600px) {
+    [data-design="m"] .header-content {
+        min-height: 85px;
+        padding-block: 21px;
+        gap: 18px;
+    }
+
+    [data-design="m"] .header-logo img {
+        width: 207px;
+    }
+
+    /* the project's name makes room for the controls */
+    [data-design="m"] .header-project {
+        display: none;
+    }
+
+    [data-design="m"] .card {
+        padding-top: 29px;
+    }
+}
+
+@media (max-width: 360px) {
+    [data-design="m"] .header-content,
+    [data-design="m"] .brotkrumen,
+    [data-design="m"] .footer-content,
+    [data-design="m"] .card {
+        width: calc(100% - 32px);
+    }
+
+    [data-design="m"] .header-logo img {
+        width: 170px;
+    }
+}

@@ -43,6 +43,7 @@ jobs:
           set net:max-retries 2
           set net:timeout 20
           put index.html -o $ROOT_DIR/index.html
+          put index-m.html -o $ROOT_DIR/index-m.html
           put .htaccess -o $ROOT_DIR/.htaccess
           mirror -R --delete --verbose assets/ $ROOT_DIR/assets/
           mirror -R --delete --verbose login/ $ROOT_DIR/login/
