@@ -115,3 +115,30 @@ CREATE TABLE IF NOT EXISTS mark_events (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   FOREIGN KEY (module_id) REFERENCES modules(id)
 );
+
+-- One row per view in the modules' glossary overlay (2026-12-02): a term, or the list of all terms (term NULL). A
+-- view ends when the student goes back to the list, picks another term, closes the overlay, leaves the page or
+-- hides the tab, so duration_s is time actually in front of it. A tab coming back with the overlay still open starts a
+-- new view with resumed = 1 and the first one's source: count openings without those, reading time with them. source says how the view was reached: 'link' (a term link in the page's text), 'mark-context' (a term
+-- link in „Im Text ansehen“), 'list' (a card in the list), 'button' (the Glossar button: the list) or 'back'
+-- („← Alle Begriffe“: the list). searched: the search field held text (for a term from the list: when its card was
+-- picked); the search text itself is never stored (no free text). route/subpage: the page the overlay was opened on.
+-- event_id is made in the browser (UUID), so a view sent twice is stored once.
+CREATE TABLE IF NOT EXISTS glossary_views (
+  id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+  user_id     INT NOT NULL,
+  module_id   INT NOT NULL,
+  event_id    CHAR(36) NOT NULL,
+  term        VARCHAR(60),
+  source      ENUM('link', 'mark-context', 'list', 'button', 'back') NOT NULL,
+  searched    TINYINT(1) NOT NULL DEFAULT 0,
+  resumed     TINYINT(1) NOT NULL DEFAULT 0,
+  route       VARCHAR(100) NOT NULL,
+  subpage     VARCHAR(20),
+  opened_at   DATETIME(3) NOT NULL,
+  duration_s  DECIMAL(10, 2) NOT NULL,
+  received_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY unique_glossary_view (user_id, module_id, event_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (module_id) REFERENCES modules(id)
+);

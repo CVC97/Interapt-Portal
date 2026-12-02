@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/../lib.php';
 
-// POST {module, visits, attempts, ratings, marks} for the logged-in user. The module's start page and its end-of-test page send
+// POST {module, visits, attempts, ratings, marks, glossary} for the logged-in user. The module's start page and its end-of-test page send
 // it, and every page on pagehide / when the tab is hidden.
 requireMethod('POST');
 
@@ -51,6 +51,7 @@ $visits   = is_array($body['visits']   ?? null) ? $body['visits']   : [];
 $attempts = is_array($body['attempts'] ?? null) ? $body['attempts'] : [];
 $ratings  = is_array($body['ratings']  ?? null) ? $body['ratings']  : [];
 $marks    = is_array($body['marks']    ?? null) ? $body['marks']    : [];
+$glossary = is_array($body['glossary'] ?? null) ? $body['glossary'] : [];
 $skipped  = 0;
 
 $pdo = getDb();
@@ -179,6 +180,37 @@ try {
         ]);
     }
 
+    // Views in the glossary overlay: a term, or the list (term null), with how it was reached (glossary_views).
+    $s = $pdo->prepare(
+        'INSERT INTO glossary_views (user_id, module_id, event_id, term, source, searched, resumed, route, subpage, opened_at, duration_s)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON DUPLICATE KEY UPDATE id = id'
+    );
+    foreach ($glossary as $g) {
+        $eventId  = $g['eventId'] ?? null;
+        $term     = $g['term'] ?? null;
+        $source   = $g['source'] ?? null;
+        $page     = splitPage($g['page'] ?? null);
+        $openedAt = toDatetime($g['openedAt'] ?? null);
+        $duration = $g['duration_s'] ?? null;
+        $isList   = in_array($source, ['button', 'back'], true);
+        if (
+            $openedAt === null || $page === null
+            || !is_string($eventId) || !preg_match($uuid, $eventId)
+            || !in_array($source, ['link', 'mark-context', 'list', 'button', 'back'], true)
+            || ($isList ? $term !== null : (!isId($term, 60) || !preg_match('/^[a-z0-9-]+$/', $term)))
+            || !is_bool($g['searched'] ?? null) || !is_bool($g['resumed'] ?? null)
+            || !is_numeric($duration) || $duration < 0 || $duration > 1e7
+        ) {
+            $skipped++;
+            continue;
+        }
+        $s->execute([
+            $userId, $moduleId, strtolower($eventId), $term, $source, $g['searched'] ? 1 : 0, $g['resumed'] ? 1 : 0,
+            $page[0], $page[1], $openedAt, round((float) $duration, 2),
+        ]);
+    }
+
     $pdo->prepare('UPDATE users SET last_active = UTC_TIMESTAMP(3) WHERE id = ?')->execute([$userId]);
     $pdo->commit();
 } catch (Throwable $e) {
@@ -192,4 +224,4 @@ if ($skipped > 0) {
 
 // accepted: what this version stores. A module keeps rows of a kind queued until the portal lists it, so data sent
 // to an older save.php (which answers 200 and ignores unknown keys) isn't dropped as sent.
-respond(200, ['ok' => true, 'skipped' => $skipped, 'accepted' => ['visits', 'attempts', 'ratings', 'marks']]);
+respond(200, ['ok' => true, 'skipped' => $skipped, 'accepted' => ['visits', 'attempts', 'ratings', 'marks', 'glossary']]);

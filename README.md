@@ -46,7 +46,7 @@ All JSON. The login cookie (`interapt_auth`, HttpOnly, `Path=/`) is set by `regi
 | POST | `/api/auth/logout` | – | clears the cookie |
 | GET | `/api/auth/me` | – | `{username, cohort}`; 401 = not logged in (guest) |
 | GET | `/api/progress?module=pohl` | – | `{pageVisits, attempts, ratedUnits, marks}` of that module: the latest attempt per question, the units already rated, the marks created and not deleted (with `kind` and `resolvedAt`) |
-| POST | `/api/progress/save` | `{module, visits, attempts, ratings, marks}` | `{ok, skipped, accepted}`; a row sent twice is stored once; `accepted` lists the kinds this version stores |
+| POST | `/api/progress/save` | `{module, visits, attempts, ratings, marks, glossary}` | `{ok, skipped, accepted}`; a row sent twice is stored once; `accepted` lists the kinds this version stores |
 
 `module` must be listed under `modules` in `api/config.php` (400 otherwise). The usernames' allowed characters: letters, digits and `. _ - @`.
 
@@ -85,11 +85,11 @@ The modules' deploys now remove their old `pohl/api/` and `precession/api/` from
 
 **A new semester:** add its key to `cohort_keys` in the server's `api/config.php`, e.g. `'ss27' => '…'`. Accounts belong to the semester whose key created them; the same username can be taken again in the next semester (repeating students start fresh). Remove an old key once its students no longer need to log in on a new device; existing logins (cookies) keep working until they expire (200 days).
 
-**New tables** (`effort_ratings` 2026-11-24, `mark_events` 2026-11-27): run `api/schema.sql` again in phpMyAdmin (without its first two lines). Every statement is `CREATE TABLE IF NOT EXISTS`, so only the missing tables are added. Do it before deploying `save.php`, which writes to them.
+**New tables** (`effort_ratings` 2026-11-24, `mark_events` 2026-11-27, `glossary_views` 2026-12-02): run `api/schema.sql` again in phpMyAdmin (without its first two lines). Every statement is `CREATE TABLE IF NOT EXISTS`, so only the missing tables are added. Do it before deploying `save.php`, which writes to them.
 
 **A new module:** add its name to `modules` in `api/config.php` (locally and on the server), to `MODULES` in `login/index.html` (title, local port), and a card on `index.html`; the module sets the same name as `MODULE_NAME`.
 
-**Delete a student and all their data** (visits, attempts, ratings and marks cascade):
+**Delete a student and all their data** (visits, attempts, ratings, marks and glossary views cascade):
 ```sql
 DELETE FROM users WHERE cohort = 'ws2627' AND username = 'resonanz42';
 ```
@@ -129,3 +129,15 @@ GROUP BY m.name, e.route, e.subpage, passage
 ORDER BY students DESC
 LIMIT 30;
 ```
+
+**Glossary terms opened most often** (per module; `resumed` rows continue a view after the tab was hidden, so they count for the time but not as openings; `link` and `mark-context` came from the text, `list` from the Glossar button's list):
+```sql
+SELECT m.name AS module, g.term, g.source,
+       SUM(NOT g.resumed) AS openings, COUNT(DISTINCT g.user_id) AS students, ROUND(SUM(g.duration_s)) AS seconds
+FROM glossary_views g
+JOIN modules m ON m.id = g.module_id
+WHERE g.term IS NOT NULL
+GROUP BY m.name, g.term, g.source
+ORDER BY openings DESC;
+```
+The list alone (`term IS NULL`, `source` `button` or `back`) with `searched = 1` and no term opened right after is a search that found nothing fitting.
