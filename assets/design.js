@@ -13,7 +13,8 @@
     var DESIGNS = [
         { id: 'cvc', label: 'CVC', dark: true,  landing: 'index.html' },
         { id: 'm',   label: 'M',   dark: false, landing: 'index-m.html' },
-        { id: 'classic', label: 'Classic', dark: false, landing: 'index.html' }
+        { id: 'classic', label: 'Classic', dark: false, landing: 'index.html' },
+        { id: 'barbie', label: 'Barbie', dark: false, landing: 'index.html' }
     ];
     var DEFAULT = 'cvc';
     var root = document.documentElement;

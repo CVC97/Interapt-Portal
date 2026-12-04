@@ -12,12 +12,13 @@ index.html                  landing page, design CVC: the modules, the login sta
 index-m.html                landing page, design M: all Versuche by Praktikum, the login state
 login/
     index.html              login page: course key, username, personal code, consent (/login/?next=pohl)
-    codename.js             the personal code's scheme (PLACEHOLDER until the surveys' scheme is fixed)
+    codename.js             the personal code's scheme (preliminary; must match the surveys)
 assets/
     portal.css              colours, header, footer, buttons and fields of both pages
-    design.js               design (CVC, M, Classic) and light/dark: set before the first paint, the select and the toggle
+    design.js               design (CVC, M, Classic, Barbie) and light/dark: set before the first paint, the select and the toggle
     design-m.css            design M for the login page (index-m.html has its own styles)
     design-classic.css      design Classic for the landing and login pages (browser defaults)
+    design-barbie.css       design Barbie for the landing and login pages (CVC's layout in pink)
     m/                      the university logo and the Versuche's photos (design M)
 api/
     config.php              DB credentials, course keys, cookie secret, module list (gitignored, server only)
@@ -91,7 +92,7 @@ The modules' deploys now remove their old `pohl/api/` and `precession/api/` from
 
 **Delete a student and all their data** (visits, attempts, ratings, marks and glossary views cascade):
 ```sql
-DELETE FROM users WHERE cohort = 'ws2627' AND username = 'resonanz42';
+DELETE FROM users WHERE cohort = 'ws2627' AND username = 'KanyeWest1';
 ```
 
 **Match with the surveys:** `users.codename` is the survey code; one student's data across modules:
@@ -103,7 +104,7 @@ JOIN modules m ON m.id = a.module_id
 WHERE u.cohort = 'ws2627'
 ORDER BY u.codename, a.answered_at;
 ```
-Codes are not unique by design (few combinations); check duplicates within a cohort with `SELECT codename, COUNT(*) FROM users WHERE cohort = 'ws2627' GROUP BY codename HAVING COUNT(*) > 1`.
+Codes are not unique by design (names and birthplaces bunch up; XX and 00 mean „unknown“); check duplicates within a cohort with `SELECT codename, COUNT(*) FROM users WHERE cohort = 'ws2627' GROUP BY codename HAVING COUNT(*) > 1`.
 
 **A student's marked passages** (one row per event; the current marks are those without a delete; `resolved` is 1 for an unclear mark whose last resolve/reopen was a resolve):
 ```sql

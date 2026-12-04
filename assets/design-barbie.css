@@ -1,0 +1,75 @@
+/* Design "Barbie": CVC's layout in pink, as in the modules (styles_design_barbie.css there). A hot-pink header with
+   light-pink, white and deep-pink stripes, a blush page, deep-berry text, pink headings and links, pill-shaped
+   buttons with the way on filled pink. Light only. No landing page of its own: CVC's index.html, recoloured.
+
+   Always linked after portal.css; everything here is under [data-design="barbie"], so the other designs are
+   untouched. Almost all tokens: the university's blues become pinks. */
+
+[data-design="barbie"] {
+    --b-pink: #e0218a;
+    --b-pink-deep: #b0156a;
+    --b-pink-light: #ff69b4;
+    --b-blush: #fff4f9;
+    --b-petal: #ffe3f0;
+    --b-berry: #4a1236;
+
+    --uni-blau-1: var(--b-pink);
+    --uni-blau-2: var(--b-pink-deep);
+    --uni-blau-3: var(--b-pink-light);
+    --uni-blau-4: #f8a5cf;
+
+    --bg-primary: var(--b-petal);
+    --bg-secondary: #ffffff;
+    --bg-main: var(--b-blush);
+    --card-bg: #ffffff;
+    --text-primary: var(--b-berry);
+    --text-secondary: var(--b-pink-deep);
+    --text-muted: #8a4a6e;
+    --border-color: rgba(224, 33, 138, 0.15);
+    --border-soft: #f6bfd9;
+    --shadow-color: rgba(224, 33, 138, 0.15);
+    --surface-option: #fff0f7;
+    --surface-option-hover: var(--b-petal);
+    --button-color: #ffffff;
+    --button-color-hover: var(--b-petal);
+    --button-border-color: var(--b-pink);
+    --button-text-color: var(--b-pink-deep);
+    --card-accent: var(--b-pink-light);
+    --quiet-fill-hover: #fbe9f2;
+}
+
+[data-design="barbie"] body {
+    font-family: 'Nunito', 'Quicksand', 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+
+[data-design="barbie"] h1 {
+    color: var(--b-pink);
+}
+
+/* the select shows the longer name */
+[data-design="barbie"] .design-select {
+    width: 4.25rem;
+}
+
+/* ── Buttons: pills; the way on (last in a row) filled hot pink ──────────────────────── */
+[data-design="barbie"] .btn,
+[data-design="barbie"] a.btn {
+    border-radius: 999px;
+}
+
+[data-design="barbie"] .actions .btn:last-child:not(:disabled) {
+    color: #ffffff;
+    background: var(--b-pink);
+    border-color: var(--b-pink);
+}
+
+[data-design="barbie"] .actions .btn:last-child:not(:disabled):hover {
+    color: #ffffff;
+    background: var(--b-pink-deep);
+    border-color: var(--b-pink-deep);
+}
+
+[data-design="barbie"] .field input:focus,
+[data-design="barbie"] .field select:focus {
+    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.25);
+}

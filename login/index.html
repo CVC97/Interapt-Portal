@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="../assets/portal.css">
     <link rel="stylesheet" href="../assets/design-m.css">
     <link rel="stylesheet" href="../assets/design-classic.css">
+    <link rel="stylesheet" href="../assets/design-barbie.css">
 
     <style>
         /* one narrow column: a form, not a page to read */
@@ -448,10 +449,9 @@
                 hint.textContent = part.hint;
 
                 let input;
-                if (part.input === 'month') {
+                if (part.input === 'select') {
                     input = document.createElement('select');
-                    input.add(new Option('Bitte wählen', ''));
-                    CODENAME.MONTHS.forEach((name, i) => input.add(new Option(name, String(i + 1))));
+                    part.options.forEach(([value, text]) => input.add(new Option(text, value)));
                 } else {
                     input = document.createElement('input');
                     input.type = 'text';
@@ -472,7 +472,7 @@
             const values = {};
             for (const part of CODENAME.parts) {
                 const raw = $(`code-${part.id}`).value;
-                values[part.id] = part.input === 'month' ? (raw ? Number(raw) : null) : raw.trim();
+                values[part.id] = raw.trim();
             }
             return values;
         }
