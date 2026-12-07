@@ -1,83 +1,68 @@
 // The personal code ("Codename") that links a student's module data to their survey answers without a name.
-// The browser builds it from the student's answers and sends only the code: the answers themselves (the teacher's
-// initials, the mother's birthday, ...) never leave the browser. The server stores the code with the account, checks
-// it on a login from a new device (it replaces a password) and never sends it back.
+// The browser builds it from the student's answers and sends only the code: the answers themselves (the mother's
+// first name, the birth month, ...) never leave the browser. The server stores the code with the account, checks it
+// on a login from a new device (it replaces a password) and never sends it back.
 //
-// PRELIMINARY (Carlo, 2026-12-06): the scheme replaced the first one (the mother's first name, the birthplace, the
-// mother's birthday) after the privacy department's objection, and may still change. The questionnaire must ask
-// exactly the same, in the same wording and order, with the same rules, or the codes won't match:
-//   - umlauts lose their dots (Ä → A, Özdemir → OR), not AE/OE/UE; ß counts as S
-//   - unknown: XX for letters, 00 for the day
-// The code is 2 letters and 3 digits, e.g. MR051.
+// PRELIMINARY (Carlo, 2026-12-07): the survey's scheme (K1–K4), taken over as it is asked there; K1 and K2 (the
+// first and second letter of the mother's first name) are one field here. The questionnaire must ask exactly the
+// same, in the same order, with the same rules, or the codes won't match:
+//   - umlauts lose their dots (Ö → O), not OE; ß counts as S
+//   - the birth month as two digits (07, not 7)
+//   - every part is required: the survey has no „unknown“
+// The code is 2 letters, 2 digits and 1 letter, e.g. MA07G.
 //
 // Each part:
 //   label    the question, as on the questionnaire, without a number (the login page numbers the parts)
 //   hint     how to answer (one line)
 //   input    'select' (a dropdown of `options`, [value, text] pairs) or 'letters' (a text field of `length` letters)
 //   code     value → this part's piece of the code, or null if the value is incomplete
-//   confirm  value → a sentence read back before the account is created ("… beginnt mit „M“ und endet mit „R“.")
+//   confirm  value → a sentence read back before the account is created ("Sie sind im Juli geboren.")
 // The server only checks that a code is 2–32 upper-case letters and digits (validCodename() in api/lib.php).
 
 const CODENAME = (() => {
-    const UNKNOWN_LETTERS = 'XX';
-    const UNKNOWN_DAY = '00';
-    const MOST_SIBLINGS = 9;    // one digit: 9 stands for „9 oder mehr“
+    const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni',
+        'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
     // upper case, ß → S, accents and umlauts to the base letter (Ü → U), everything except A–Z dropped
     const letters = text => text.replace(/ß/g, 's').normalize('NFD').toUpperCase().replace(/[^A-Z]/g, '');
 
-    const twoLetters = v => (letters(v).length === 2 ? letters(v) : null);
+    const exactlyLetters = n => v => (letters(v).length === n ? letters(v) : null);
 
-    const days = [['', 'Bitte wählen']];
-    for (let d = 1; d <= 31; d++) days.push([String(d).padStart(2, '0'), `${d}.`]);
-    days.push([UNKNOWN_DAY, 'Weiß ich nicht']);
-
-    const siblings = [['', 'Bitte wählen']];
-    for (let n = 0; n < MOST_SIBLINGS; n++) siblings.push([String(n), String(n)]);
-    siblings.push([String(MOST_SIBLINGS), `${MOST_SIBLINGS} oder mehr`]);
+    // the number first, as the survey asks it; the name beside it, so the number can't be misread
+    const months = [['', 'Bitte wählen']];
+    MONTHS.forEach((name, i) => {
+        const value = String(i + 1).padStart(2, '0');
+        months.push([value, `${value} – ${name}`]);
+    });
 
     const parts = [
         {
-            id: 'teacher-name',
-            label: 'Der erste und der letzte Buchstabe des Nachnamens Ihres/r Klassenlehrer:in in der Grundschule',
-            hint: 'Zum Beispiel MR für MülleR. Wenn Sie ihn nicht mehr wissen: XX.',
+            id: 'mother-name',
+            label: 'Erster und zweiter Buchstabe des Vornamens Ihrer Mutter oder der Person, '
+                + 'die diese Rolle für Sie einnimmt (A–Z)',
+            hint: 'Zum Beispiel Martina → MA, Ännchen → AN.',
             input: 'letters',
             length: 2,
-            code: twoLetters,
-            confirm: v => {
-                const code = letters(v);
-                return code === UNKNOWN_LETTERS
-                    ? 'Den Nachnamen Ihrer Klassenlehrkraft in der Grundschule wissen Sie nicht mehr.'
-                    : `Der Nachname Ihrer Klassenlehrkraft in der Grundschule beginnt mit „${code[0]}“ `
-                      + `und endet mit „${code[1]}“.`;
-            },
+            code: exactlyLetters(2),
+            confirm: v => `Der Vorname Ihrer Mutter (oder der Person in dieser Rolle) beginnt mit „${letters(v)}“.`,
         },
         {
-            id: 'mother-day',
-            label: 'Die ersten beiden Ziffern des Geburtstages Ihrer Mutter '
-                + '(oder der Person, die Sie am ehesten in dieser Rolle sehen)',
-            hint: 'Nur der Tag, zweistellig: 05 für 05. Januar 1970.',
+            id: 'birth-month',
+            label: 'Ihr Geburtsmonat (01–12)',
+            hint: 'Zum Beispiel 07 für Juli.',
             input: 'select',
-            options: days,
+            options: months,
             code: v => v,
-            confirm: v => (v === UNKNOWN_DAY
-                ? 'Den Geburtstag Ihrer Mutter kennen Sie nicht.'
-                : `Ihre Mutter hat am ${Number(v)}. eines Monats Geburtstag.`),
+            confirm: v => `Sie sind im ${MONTHS[Number(v) - 1]} geboren.`,
         },
         {
-            id: 'younger-siblings',
-            label: 'Die Anzahl Ihrer Geschwister, die jünger als Sie selbst sind',
-            hint: '0, falls Sie keine jüngeren Geschwister haben.',
-            input: 'select',
-            options: siblings,
-            code: v => v,
-            confirm: v => {
-                const n = Number(v);
-                if (n === 0) return 'Sie haben keine jüngeren Geschwister.';
-                if (n === 1) return 'Sie haben ein jüngeres Geschwisterkind.';
-                if (n === MOST_SIBLINGS) return `Sie haben ${n} oder mehr jüngere Geschwister.`;
-                return `Sie haben ${n} jüngere Geschwister.`;
-            },
+            id: 'birthplace',
+            label: 'Anfangsbuchstabe Ihrer Geburtsstadt (A–Z)',
+            hint: 'Zum Beispiel Göttingen → G.',
+            input: 'letters',
+            length: 1,
+            code: exactlyLetters(1),
+            confirm: v => `Ihre Geburtsstadt beginnt mit „${letters(v)}“.`,
         },
     ];
 

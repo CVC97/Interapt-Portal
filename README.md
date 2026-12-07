@@ -104,7 +104,7 @@ JOIN modules m ON m.id = a.module_id
 WHERE u.cohort = 'ws2627'
 ORDER BY u.codename, a.answered_at;
 ```
-Codes are not unique by design (initials and sibling counts bunch up; XX and 00 mean „unknown“); check duplicates within a cohort with `SELECT codename, COUNT(*) FROM users WHERE cohort = 'ws2627' GROUP BY codename HAVING COUNT(*) > 1`.
+Codes are not unique by design (first names and birthplaces bunch up); check duplicates within a cohort with `SELECT codename, COUNT(*) FROM users WHERE cohort = 'ws2627' GROUP BY codename HAVING COUNT(*) > 1`.
 
 **A student's marked passages** (one row per event; the current marks are those without a delete; `resolved` is 1 for an unclear mark whose last resolve/reopen was a resolve):
 ```sql
