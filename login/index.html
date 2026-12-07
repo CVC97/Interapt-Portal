@@ -125,6 +125,72 @@
             accent-color: var(--uni-blau-4);
         }
 
+        /* the study information under the consent: the consent's size, quieter than the steps' text */
+        .study-info {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .study-info p {
+            margin: 0 0 0.85rem;
+        }
+
+        /* a narrow phone scrolls the table, not the page */
+        .study-table-wrap {
+            overflow-x: auto;
+            margin-bottom: 0.85rem;
+        }
+
+        .study-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .study-table caption {
+            text-align: left;
+            font-weight: 600;
+            padding-bottom: 0.4rem;
+        }
+
+        .study-table th,
+        .study-table td {
+            padding: 0.45rem 0.75rem 0.45rem 0;
+            text-align: left;
+            vertical-align: top;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .study-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Classic: the bevelled grid of an early table border="1" */
+        [data-design="classic"] .study-table {
+            width: auto;
+            border-collapse: separate;
+            border: 1px outset var(--classic-grey);
+            font-size: inherit;
+            line-height: normal;
+        }
+
+        [data-design="classic"] .study-table th,
+        [data-design="classic"] .study-table td {
+            padding: 2px 4px;
+            border: 1px inset var(--classic-grey);
+        }
+
+        [data-design="classic"] .study-table th {
+            color: inherit;
+        }
+
+        [data-design="classic"] .study-info {
+            font-size: inherit;
+            line-height: normal;
+        }
+
         /* As the modules' .button-container: "Zurück" on the left, the way on to the right, each half the row
            with 1.5rem between them; a lone button keeps its half on the right. Both the modules' .btn. */
         .actions {
@@ -287,16 +353,62 @@
                 <p>Bitte prüfen Sie, ob das stimmt:</p>
                 <ul class="confirm-list" id="confirm-list"></ul>
                 <p class="confirm-code">Daraus ergibt sich Ihr Code: <strong id="confirm-code"></strong></p>
-                <!-- PLACEHOLDER: wording to be agreed with the data protection officer before the first course use -->
+                <!-- Consent and study information (2026-12-07): the research group's wording, in „Sie“ as the rest of
+                     the page. Still to be agreed with the data protection officer (design_notes.md, open items). -->
                 <label class="consent">
                     <input type="checkbox" id="consent">
                     <span>
                         Ich bin einverstanden, dass meine Antworten, Testergebnisse und Seitenaufrufe in den
                         Lernmodulen unter meinem Benutzernamen und Code, ohne meinen Namen, gespeichert und von der
-                        Arbeitsgruppe Physik und ihre Didaktik für die Forschung ausgewertet werden. Die Einwilligung
-                        ist freiwillig; ohne sie können Sie die Lernmodule als Gast nutzen.
+                        Arbeitsgruppe Physik und ihre Didaktik für die Forschung ausgewertet werden. Die Teilnahme
+                        ist freiwillig und hat keine Auswirkungen darauf, wie die Lernmodule funktionieren; ohne sie
+                        können Sie die Lernmodule als Gast nutzen.
                     </span>
                 </label>
+                <div class="study-info">
+                    <p>
+                        Wir sichern zu, die Daten nie zum Prüfen oder Benoten zu verwenden. Bei Nicht-Teilnahme oder
+                        Abbruch haben Sie grundsätzlich keine Nachteile zu befürchten.
+                    </p>
+                    <p>
+                        Ihre Daten werden nur pseudonymisiert verarbeitet. Die Verarbeitung erfolgt ausschließlich auf
+                        der sicheren IT-Infrastruktur der Universität Göttingen und der GWDG. Eine Weitergabe Ihrer
+                        personenbezogenen Daten an Dritte ist ausgeschlossen.
+                    </p>
+                    <p>
+                        Wir untersuchen wissenschaftlich, ob und wie Studierende die Lernmodule nutzen. Dazu erheben
+                        wir folgende Daten im Semesterverlauf:
+                    </p>
+                    <div class="study-table-wrap">
+                        <table class="study-table">
+                            <caption>Überblick über Befragungen</caption>
+                            <thead>
+                                <tr><th scope="col">Was?</th><th scope="col">Wann?</th><th scope="col">Wie lange?</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Im Lernmodul: Logdaten und Kurzfragen zum Cognitive Load</td>
+                                    <td>während der Nutzung des Lernmoduls</td>
+                                    <td>2 Minuten für Kurzfragen</td>
+                                </tr>
+                                <tr>
+                                    <td>Prä-Fragebogen</td>
+                                    <td>vor der Versuchsdurchführung</td>
+                                    <td>ca. 10 Minuten</td>
+                                </tr>
+                                <tr>
+                                    <td>Post-Fragebogen</td>
+                                    <td>nach Abgabe des Protokolls</td>
+                                    <td>ca. 10 Minuten</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>
+                        Sie können separat in einzelne Teilerhebungen einwilligen und Ihre Einwilligungen jederzeit
+                        unter Angabe Ihres Codes zurückziehen.
+                    </p>
+                </div>
                 <div class="message" id="confirm-message" role="alert"></div>
                 <div class="actions">
                     <button class="btn" type="button" id="confirm-back">Zurück</button>
@@ -419,7 +531,7 @@
                     ? `Bitte bestätigen Sie mit Ihrem persönlichen Code, dass „${username}“ Ihr Konto ist: `
                       + 'mit denselben Angaben wie bei der ersten Anmeldung.'
                     : 'Der Code verbindet Ihre Arbeit in den Lernmodulen mit den Fragebögen des Praktikums, '
-                      + 'ohne Ihren Namen. Er entsteht wie auf den Fragebögen aus Angaben, die nur Sie kennen; '
+                      + 'ohne Ihren Namen, wenn Sie das im nächsten Schritt erlauben. Er entsteht wie auf den Fragebögen aus Angaben, die nur Sie kennen; '
                       + 'gespeichert wird nur der Code selbst. Sie brauchen ihn wieder, wenn Sie sich an einem '
                       + 'anderen Gerät anmelden.';
                 $('code-submit').textContent = mode === 'login' ? 'Anmelden' : 'Weiter';
