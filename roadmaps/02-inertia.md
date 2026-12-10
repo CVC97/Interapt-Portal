@@ -2,7 +2,7 @@
 
 The implementation plan for the moment-of-inertia module, written so that a new session can pick it up. **Why** this experiment gets a module, and how it fits with the others, is in `../roadmaps.md`. Read section 4 (*2 Das Trägheitsmoment*), section 2 criterion 6 (the 1/2 pair) and section 7 (release) there first. The diffusion plan (`08-diffusion.md`) has the same structure. Where something here is only sketched, look there for the parts that are the same (portal entry, shared pieces).
 
-Written 2026-12-10. Status: **plan, nothing built**. Section 12 lists the decisions Carlo still has to make and the lab facts still to collect; phase 0 (section 11) settles them first.
+Written 2026-12-10. Status (2026-12-10, later): **phases 1–5 built**, ahead of phase 0, in `../../interapt-inertia-module/` and `../../interapt-unity-simulations/Assets/Inertia/`: the decisions of section 12 were taken as recommended, the lab facts are assumptions listed in the module's `design_notes.md` (section 6), and the frame was copied from the diffusion module (with precession's Unity embedding) rather than from precession alone. The simulation was created and built in batch mode on a copy of the Unity project and is not yet checked by Carlo in the editor nor released; phase 0, Carlo's review, phases 6–7 and the release are open (the module's `design_notes.md`, section 9).
 
 
 ## 0 Read first
