@@ -7,7 +7,8 @@
 // first and second letter of the mother's first name) are one field here. The questionnaire must ask exactly the
 // same, in the same order, with the same rules, or the codes won't match:
 //   - umlauts lose their dots (Ö → O), not OE; ß counts as S
-//   - the birth month as two digits (07, not 7)
+//   - the birth month as two digits (07, not 7): the student's own („Ihr eigener“), not the mother's
+//   - the birthplace as in the Personalausweis (not the hospital's town next door)
 //   - every part is required: the survey has no „unknown“
 // The code is 2 letters, 2 digits and 1 letter, e.g. MA07G.
 //
@@ -48,7 +49,7 @@ const CODENAME = (() => {
         },
         {
             id: 'birth-month',
-            label: 'Ihr Geburtsmonat (01–12)',
+            label: 'Ihr eigener Geburtsmonat (01–12)',
             hint: 'Zum Beispiel 07 für Juli.',
             input: 'select',
             options: months,
@@ -57,12 +58,12 @@ const CODENAME = (() => {
         },
         {
             id: 'birthplace',
-            label: 'Anfangsbuchstabe Ihrer Geburtsstadt (A–Z)',
-            hint: 'Zum Beispiel Göttingen → G.',
+            label: 'Anfangsbuchstabe Ihres Geburtsorts (A–Z)',
+            hint: 'Wie im Personalausweis, z. B. Göttingen → G.',
             input: 'letters',
             length: 1,
             code: exactlyLetters(1),
-            confirm: v => `Ihre Geburtsstadt beginnt mit „${letters(v)}“.`,
+            confirm: v => `Ihr Geburtsort beginnt mit „${letters(v)}“.`,
         },
     ];
 

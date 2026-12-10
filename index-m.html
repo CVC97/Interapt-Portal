@@ -99,6 +99,7 @@
   footer nav { display: grid; grid-template-columns: auto auto; align-content: start; gap: 10px 28px; padding-top: 5px; font-size: .875rem; }
   footer a { color: #fff; text-decoration: none; }
   footer a:hover { text-decoration: underline; }
+  .feedback { display: block; margin-top: 12px; overflow-wrap: anywhere; }
   .nachweis { padding-block: 18px 24px; border-top: 1px solid #405786; color: #d8e1ef; font-size: .75rem; line-height: 1.7; }
   .nachweis a { color: #d8e1ef; text-decoration: underline; }
   noscript p { padding: 20px; background: #f5f6f8; }
@@ -227,6 +228,7 @@
     <div>
       <span class="name">INTERAPT</span>
       <span class="unter">Ein Projekt der AG Physik und ihre Didaktik<br>Georg-August-Universität Göttingen</span>
+      <span class="unter feedback">Fehler oder Anmerkungen? <a data-feedback="Startseite"></a></span>
     </div>
     <nav aria-label="Weitere Links" id="fuss-links"></nav>
   </div>
@@ -450,5 +452,6 @@ baueFilter();
 window.addEventListener("hashchange", ausHash);
 ausHash();
 </script>
+<script src="assets/feedback.js"></script>
 </body>
 </html>

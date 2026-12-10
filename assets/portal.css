@@ -268,6 +268,19 @@ footer {
     opacity: 0.9;
 }
 
+.footer-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 2rem;
+    align-items: center;
+}
+
+/* the address shown in full, so it can be copied where mailto: opens nothing (lab PCs) */
+.footer-feedback {
+    font-weight: normal;
+    overflow-wrap: anywhere;
+}
+
 .footer-link,
 [data-theme="dark"] .footer-link {
     color: inherit;
