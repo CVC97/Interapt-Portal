@@ -3,9 +3,11 @@
 RewriteEngine On
 RewriteBase /
 
+# No folder may have a route's full name (api/progress): Apache then redirects to "api/progress/" before these rules
+# apply, and the route ends in a 403.
 RewriteRule ^api/auth/(check|register|login|logout|me)$  api/auth/$1.php        [L]
-RewriteRule ^api/progress$                               api/progress/load.php  [L,QSA]
-RewriteRule ^api/progress/save$                          api/progress/save.php  [L]
+RewriteRule ^api/progress$                               api/store/load.php     [L,QSA]
+RewriteRule ^api/progress/save$                          api/store/save.php     [L]
 RewriteRule ^api/export$                                 api/export.php         [L]
 
 # config.php and the PHP files are reached only through the routes above.
