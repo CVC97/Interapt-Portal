@@ -28,7 +28,7 @@ api/
     router.php              local development router (php -S only)
     schema.sql              database schema
     auth/                   check, register, login, logout, me
-    progress/               load.php (GET /api/progress), save.php
+    store/                  load.php (GET /api/progress), save.php (POST /api/progress/save)
     export.php              all data for the analysis, read-only, without usernames (own keys, not the login)
 .htaccess                   production routing of /api/* at the server root
 docker-compose.yml          local MySQL (development only)

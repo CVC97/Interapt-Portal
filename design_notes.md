@@ -53,6 +53,7 @@ Schema in `api/schema.sql`. `users` is global (cohort, username, codename, conse
 - **`php -S` is single-threaded:** Chrome keeps an idle connection open and the next request hangs. Run it with `PHP_CLI_SERVER_WORKERS=4`.
 - **Puppeteer and 401:** a page whose request got a 401 (a guest's `api/auth/me`) never reaches `networkidle0`; wait for `load` and the element.
 - **The root `.htaccess` doesn't reach the modules:** their own `.htaccess` turns the rewrite engine on and replaces it below `/pohl/`. Direct requests to `api/*.php` are refused (403); only the routes reach the PHP.
+- **No folder with a route's name:** `load.php` and `save.php` were in `api/progress/`, so on the server `GET /api/progress` was redirected to `/api/progress/` and refused (403), and no module could load saved progress: resuming worked only in the same browser, and on another one the attempts were counted from 1 again and dropped as duplicates. Saving was not affected. Found 2026-12-12, the folder is `api/store/` since; the routes are the same. `php -S` doesn't show it: test routes on the server after a deploy (`/api/progress` without login must answer 401, not 301 or 403).
 
 
 ## 6 Open items

@@ -11,8 +11,8 @@ $routes = [
     '/api/auth/login'    => __DIR__ . '/auth/login.php',
     '/api/auth/logout'   => __DIR__ . '/auth/logout.php',
     '/api/auth/me'       => __DIR__ . '/auth/me.php',
-    '/api/progress'      => __DIR__ . '/progress/load.php',
-    '/api/progress/save' => __DIR__ . '/progress/save.php',
+    '/api/progress'      => __DIR__ . '/store/load.php',
+    '/api/progress/save' => __DIR__ . '/store/save.php',
     '/api/export'        => __DIR__ . '/export.php',
 ];
 

@@ -12,6 +12,13 @@ require_once __DIR__ . '/lib.php';
 requireMethod('GET');
 $exporter = requireExportKey();
 
+// Past the key check the reason may be named (lib.php keeps it to the server's log): whoever has a key has to fix it.
+set_exception_handler(function (Throwable $e) {
+    error_log('Export error: ' . $e->getMessage());
+    if (!headers_sent()) http_response_code(500);
+    exit("\n" . json_encode(['error' => $e->getMessage()], JSON_INVALID_UTF8_SUBSTITUTE) . "\n");
+});
+
 // users is an allow-list: a column added to the table later stays on the server until it is added here.
 const EXPORT_QUERIES = [
     'modules'           => 'SELECT * FROM modules ORDER BY id',
@@ -50,7 +57,7 @@ $pdo->exec('START TRANSACTION WITH CONSISTENT SNAPSHOT');
 $exportedAt = gmdate('Y-m-d\TH:i:s\Z');
 
 header('Content-Type: application/x-ndjson; charset=utf-8');
-set_time_limit(300);
+if (function_exists('set_time_limit')) set_time_limit(300);     // some hosts disable it
 
 $counts = [];
 foreach (EXPORT_QUERIES as $table => $sql) {
