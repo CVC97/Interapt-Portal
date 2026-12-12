@@ -21,7 +21,7 @@ assets/
     design-barbie.css       design Barbie for the landing and login pages (CVC's layout in pink)
     m/                      the university logo and the Versuche's photos (design M)
 api/
-    config.php              DB credentials, course keys, cookie secret, module list (gitignored, server only)
+    config.php              DB credentials, course keys, cookie secret, module list, export keys (gitignored, server only)
     config.example.php      template for config.php
     lib.php                 shared by all endpoints: responses, input checks, course keys, login cookie
     db.php                  PDO connection (session in UTC)
@@ -29,6 +29,7 @@ api/
     schema.sql              database schema
     auth/                   check, register, login, logout, me
     progress/               load.php (GET /api/progress), save.php
+    export.php              all data for the analysis, read-only, without usernames (own keys, not the login)
 .htaccess                   production routing of /api/* at the server root
 docker-compose.yml          local MySQL (development only)
 .github/workflows/deploy.yml   upload to the server root on push to master
@@ -48,6 +49,7 @@ All JSON. The login cookie (`interapt_auth`, HttpOnly, `Path=/`) is set by `regi
 | GET | `/api/auth/me` | – | `{username, cohort}`; 401 = not logged in (guest) |
 | GET | `/api/progress?module=pohl` | – | `{pageVisits, attempts, ratedUnits, marks}` of that module: the latest attempt per question, the units already rated, the marks created and not deleted (with `kind` and `resolvedAt`) |
 | POST | `/api/progress/save` | `{module, visits, attempts, ratings, marks, glossary}` | `{ok, skipped, accepted}`; a row sent twice is stored once; `accepted` lists the kinds this version stores |
+| GET | `/api/export` | header `X-Export-Key` | one JSON object per line: every row of every table (without usernames), then a closing line with the row counts; 401 without a valid key. For `../interapt-analysis/pull.py` |
 
 `module` must be listed under `modules` in `api/config.php` (400 otherwise). The usernames' allowed characters: letters, digits and `. _ - @`.
 
@@ -89,6 +91,14 @@ The modules' deploys now remove their old `pohl/api/` and `precession/api/` from
 **New tables** (`effort_ratings` 2026-11-24, `mark_events` 2026-11-27, `glossary_views` 2026-12-02): run `api/schema.sql` again in phpMyAdmin (without its first two lines). Every statement is `CREATE TABLE IF NOT EXISTS`, so only the missing tables are added. Do it before deploying `save.php`, which writes to them.
 
 **A new module:** add its name to `modules` in `api/config.php` (locally and on the server), to `MODULES` in `login/index.html` (title, local port), and a card on `index.html`; the module sets the same name as `MODULE_NAME`.
+
+**Give someone access to the data for the analysis:** they run `pull.py` from `interapt-analysis` once; it makes their key and prints a line with its hash. Add that line to `export_keys` in the server's `api/config.php`, which gets the block on the first use:
+```php
+    'export_keys' => [
+        'carlo' => '<64 hex digits>',
+    ],
+```
+Remove the line to withdraw the access. Every export is noted with the name in the server's error log.
 
 **Delete a student and all their data** (visits, attempts, ratings, marks and glossary views cascade):
 ```sql

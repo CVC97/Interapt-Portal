@@ -21,4 +21,11 @@ return [
 
     // The modules that may save progress: the name each module sends (MODULE_NAME in its storage-prefix.ts).
     'modules' => ['pohl', 'precession'],
+
+    // Who may export the data for the analysis (GET /api/export): a name and the SHA-256 hash of that person's key.
+    // interapt-analysis/pull.py makes the key and prints this line; the key itself stays on that person's computer.
+    // Remove the line to withdraw the access.
+    'export_keys' => [
+        // 'carlo' => '64 hex digits',
+    ],
 ];

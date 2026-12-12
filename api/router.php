@@ -13,6 +13,7 @@ $routes = [
     '/api/auth/me'       => __DIR__ . '/auth/me.php',
     '/api/progress'      => __DIR__ . '/progress/load.php',
     '/api/progress/save' => __DIR__ . '/progress/save.php',
+    '/api/export'        => __DIR__ . '/export.php',
 ];
 
 if (isset($routes[$path])) {
