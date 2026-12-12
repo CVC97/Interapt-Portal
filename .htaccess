@@ -6,6 +6,7 @@ RewriteBase /
 RewriteRule ^api/auth/(check|register|login|logout|me)$  api/auth/$1.php        [L]
 RewriteRule ^api/progress$                               api/progress/load.php  [L,QSA]
 RewriteRule ^api/progress/save$                          api/progress/save.php  [L]
+RewriteRule ^api/export$                                 api/export.php         [L]
 
 # config.php and the PHP files are reached only through the routes above.
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
